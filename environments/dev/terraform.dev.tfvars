@@ -1,0 +1,84 @@
+# Subscription and Tenant IDs for Azure authentication
+subscription_id = "5c90cb79-c794-4923-992f-63180bc7f04d"
+tenant_id       = "774f23c7-7b7d-43bc-a2cd-b1ab70ba1eef"
+
+# Environment and location settings for the Azure resources
+environment = "dev"
+location    = "Australia Central"
+
+# Networking configuration for the virtual network, subnets, NSGs, and route tables
+vnet_address_space = ["10.0.0.0/16"]
+subnets = {
+  dmz = {
+    subnet_prefixes = ["10.0.0.0/24"]
+  }
+  app = {
+    subnet_prefixes                 = ["10.0.1.0/24"]
+    default_outbound_access_enabled = false
+  }
+  data = {
+    subnet_prefixes = ["10.0.2.0/24"]
+    delegation = {
+      name = "postgres-delegation"
+      service_delegation = {
+        name    = "Microsoft.DBforPostgreSQL/flexibleServers"
+        actions = ["Microsoft.Network/virtualNetworks/subnets/join/action"]
+      }
+    }
+    default_outbound_access_enabled               = false
+    private_endpoint_network_policies             = "Enabled"
+    private_link_service_network_policies_enabled = true
+  }
+}
+nsgs = ["dmz", "app", "data"]
+nsg_rules = {
+    dmz-ssh = {
+        nsg_name                   = "dmz"
+        name                       = "AllowSSH"
+        priority                   = 100
+        direction                  = "Inbound"
+        access                     = "Allow"
+        protocol                   = "Tcp"
+        source_port_range          = "*"
+        destination_port_range     = "22"
+        source_address_prefix      = "*"
+        destination_address_prefix = "*"
+    }
+    app-http = {
+        nsg_name                   = "app"
+        name                       = "AllowHTTP"
+        priority                   = 100
+        direction                  = "Inbound"
+        access                     = "Allow"
+        protocol                   = "Tcp"
+        source_port_range          = "*"
+        destination_port_range     = "80"
+        source_address_prefix      = "10.0.1.0/24"
+        destination_address_prefix = "*"
+    }
+    app-https = {
+        nsg_name                   = "app"
+        name                       = "AllowHTTPS"
+        priority                   = 200
+        direction                  = "Inbound"
+        access                     = "Allow"
+        protocol                   = "Tcp"
+        source_port_range          = "*"
+        destination_port_range     = "443"
+        source_address_prefix      = "10.0.1.0/24"
+        destination_address_prefix = "*"
+    }
+    data-postgres = {
+        nsg_name                   = "data"
+        name                       = "AllowPostgres"
+        priority                   = 100
+        direction                  = "Inbound"
+        access                     = "Allow"
+        protocol                   = "Tcp"
+        source_port_range          = "*"
+        destination_port_range     = "5432"
+        source_address_prefix      = "10.0.2.0/24"
+        destination_address_prefix = "*"
+    }
+}
+
