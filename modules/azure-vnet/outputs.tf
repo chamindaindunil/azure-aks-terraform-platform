@@ -9,6 +9,9 @@ output "virtual_network" {
   }
 }
 
-output "subnets" {
-  value = { for s in azurerm_subnet.subnet : s.name => { id = s.id } }
+output "subnet_ids" {
+  description = "A map of subnet names to their IDs."
+  value = {
+    for subnet_key, subnet in azurerm_subnet.subnet : subnet_key => subnet.id
+  }
 }

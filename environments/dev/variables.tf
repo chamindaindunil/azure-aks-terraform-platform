@@ -18,6 +18,7 @@ variable "location" {
   type        = string
 }
 
+# Networking variables
 variable "vnet_address_space" {
   description = "The address space for the virtual network."
   type        = list(string)
@@ -44,7 +45,7 @@ variable "subnets" {
 
 variable "nsgs" {
   description = "A map of network security groups to create."
-  type = list(string)
+  type        = list(string)
 }
 
 variable "nsg_rules" {
@@ -60,6 +61,73 @@ variable "nsg_rules" {
     destination_port_range     = string
     source_address_prefix      = string
     destination_address_prefix = string
-    }))
-    default = {}
-  }
+  }))
+  default = {}
+}
+
+# PostgreSQL variables
+variable "database_names" {
+  description = "A list of database names to create in the PostgreSQL server."
+  type        = list(string)
+  default     = []
+}
+
+variable "postgresql_version" {
+  description = "The version of PostgreSQL to use for the server."
+  type        = string
+  default     = "13"
+}
+
+variable "postgresql_sku_name" {
+  description = "The SKU name for the PostgreSQL server."
+  type        = string
+  default     = "B_Standard_B1ms"
+}
+
+variable "postgresql_zone_count" {
+  description = "The number of availability zones to use for the PostgreSQL server."
+  type        = number
+  default     = 1
+}
+
+variable "postgresql_storage_mb" {
+  description = "The storage size in MB for the PostgreSQL server."
+  type        = number
+  default     = 5120
+}
+
+variable "postgresql_backup_retention_days" {
+  description = "The number of days to retain backups for the PostgreSQL server."
+  type        = number
+  default     = 7
+}
+
+variable "postgresql_geo_redundant_backup" {
+  description = "Whether to enable geo-redundant backups for the PostgreSQL server."
+  type        = bool
+  default     = false
+}
+
+variable "postgresql_high_availability_mode" {
+  description = "The high availability mode for the PostgreSQL server."
+  type        = string
+  default     = "SameZone"
+}
+
+variable "postgresql_maintenance_window_day_of_week" {
+  description = "The day of the week for the maintenance window (0-6, where 0 is Sunday)."
+  type        = number
+  default     = 0
+}
+
+variable "postgresql_maintenance_window_start_hour" {
+  description = "The hour of the day (0-23) when the maintenance window starts."
+  type        = number
+  default     = 0
+}
+
+variable "postgresql_maintenance_window_start_minute" {
+  description = "The minute of the hour (0-59) when the maintenance window starts."
+  type        = number
+  default     = 0
+}

@@ -40,8 +40,8 @@ resource "azurerm_postgresql_flexible_server_database" "db" {
 
   name        = each.value
   server_id   = azurerm_postgresql_flexible_server.db_server.id
+  collation   = "en_US.utf8"
   charset     = "UTF8"
-  collation   = "en_US.UTF8"
 
   depends_on  = [azurerm_postgresql_flexible_server.db_server]
 }

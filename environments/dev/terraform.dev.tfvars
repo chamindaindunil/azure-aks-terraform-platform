@@ -32,53 +32,65 @@ subnets = {
 }
 nsgs = ["dmz", "app", "data"]
 nsg_rules = {
-    dmz-ssh = {
-        nsg_name                   = "dmz"
-        name                       = "AllowSSH"
-        priority                   = 100
-        direction                  = "Inbound"
-        access                     = "Allow"
-        protocol                   = "Tcp"
-        source_port_range          = "*"
-        destination_port_range     = "22"
-        source_address_prefix      = "*"
-        destination_address_prefix = "*"
-    }
-    app-http = {
-        nsg_name                   = "app"
-        name                       = "AllowHTTP"
-        priority                   = 100
-        direction                  = "Inbound"
-        access                     = "Allow"
-        protocol                   = "Tcp"
-        source_port_range          = "*"
-        destination_port_range     = "80"
-        source_address_prefix      = "10.0.1.0/24"
-        destination_address_prefix = "*"
-    }
-    app-https = {
-        nsg_name                   = "app"
-        name                       = "AllowHTTPS"
-        priority                   = 200
-        direction                  = "Inbound"
-        access                     = "Allow"
-        protocol                   = "Tcp"
-        source_port_range          = "*"
-        destination_port_range     = "443"
-        source_address_prefix      = "10.0.1.0/24"
-        destination_address_prefix = "*"
-    }
-    data-postgres = {
-        nsg_name                   = "data"
-        name                       = "AllowPostgres"
-        priority                   = 100
-        direction                  = "Inbound"
-        access                     = "Allow"
-        protocol                   = "Tcp"
-        source_port_range          = "*"
-        destination_port_range     = "5432"
-        source_address_prefix      = "10.0.2.0/24"
-        destination_address_prefix = "*"
-    }
+  dmz-ssh = {
+    nsg_name                   = "dmz"
+    name                       = "AllowSSH"
+    priority                   = 100
+    direction                  = "Inbound"
+    access                     = "Allow"
+    protocol                   = "Tcp"
+    source_port_range          = "*"
+    destination_port_range     = "22"
+    source_address_prefix      = "*"
+    destination_address_prefix = "*"
+  }
+  app-http = {
+    nsg_name                   = "app"
+    name                       = "AllowHTTP"
+    priority                   = 100
+    direction                  = "Inbound"
+    access                     = "Allow"
+    protocol                   = "Tcp"
+    source_port_range          = "*"
+    destination_port_range     = "80"
+    source_address_prefix      = "10.0.1.0/24"
+    destination_address_prefix = "*"
+  }
+  app-https = {
+    nsg_name                   = "app"
+    name                       = "AllowHTTPS"
+    priority                   = 200
+    direction                  = "Inbound"
+    access                     = "Allow"
+    protocol                   = "Tcp"
+    source_port_range          = "*"
+    destination_port_range     = "443"
+    source_address_prefix      = "10.0.1.0/24"
+    destination_address_prefix = "*"
+  }
+  data-postgres = {
+    nsg_name                   = "data"
+    name                       = "AllowPostgres"
+    priority                   = 100
+    direction                  = "Inbound"
+    access                     = "Allow"
+    protocol                   = "Tcp"
+    source_port_range          = "*"
+    destination_port_range     = "5432"
+    source_address_prefix      = "10.0.2.0/24"
+    destination_address_prefix = "*"
+  }
 }
 
+# PostgreSQL configuration for the Azure PostgreSQL Flexible Server
+postgresql_version                         = "13"
+postgresql_sku_name                        = "B_Standard_B1ms"
+postgresql_zone_count                      = 1
+postgresql_storage_mb                      = 32768
+postgresql_backup_retention_days           = 7
+postgresql_geo_redundant_backup            = false
+postgresql_high_availability_mode          = "SameZone"
+postgresql_maintenance_window_day_of_week  = 0
+postgresql_maintenance_window_start_hour   = 0
+postgresql_maintenance_window_start_minute = 0
+database_names                             = ["customer", "order", "inventory"]

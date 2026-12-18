@@ -36,7 +36,7 @@ variable "postgresql_version" {
 variable "sku_name" {
   description = "The SKU name for the PostgreSQL server."
   type        = string
-  default     = "B_Gen5_1"
+  default     = "B_Standard_B1ms"
 }
 
 variable "zone_count" {
@@ -48,7 +48,7 @@ variable "zone_count" {
 variable "storage_mb" {
   description = "The storage size in MB for the PostgreSQL server."
   type        = number
-  default     = 5120
+  default     = 32768
 }
 
 variable "backup_retention_days" {
@@ -66,7 +66,7 @@ variable "geo_redundant_backup" {
 variable "high_availability_mode" {
   description = "The high availability mode for the PostgreSQL server."
   type        = string
-  default     = "Disabled"
+  default     = "SameZone"
 }
 
 variable "subnet_id" {
