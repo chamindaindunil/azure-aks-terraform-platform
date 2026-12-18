@@ -18,6 +18,14 @@ variable "location" {
   type        = string
 }
 
+variable "tags" {
+  description = "Tags to apply to networking resources."
+  type        = map(string)
+  default = {
+    environment = "Terraform"
+  }
+}
+
 # Networking variables
 variable "vnet_address_space" {
   description = "The address space for the virtual network."

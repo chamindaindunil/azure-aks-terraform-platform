@@ -27,3 +27,10 @@ module "azure-postgres" {
   maintenance_window_start_hour   = var.postgresql_maintenance_window_start_hour
   maintenance_window_start_minute = var.postgresql_maintenance_window_start_minute
 }
+
+module "azure-keyvault" {
+  source              = "../../modules/azure-keyvault"
+  environment         = var.environment
+  location            = var.location
+  resource_group_name = module.azure-vnet.resource_group_name
+}
