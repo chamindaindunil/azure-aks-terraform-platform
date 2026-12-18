@@ -139,3 +139,8 @@ variable "postgresql_maintenance_window_start_minute" {
   type        = number
   default     = 0
 }
+
+variable "key_vault_allowed_ips" {
+  type = list(string)
+  default = [  ]
+}

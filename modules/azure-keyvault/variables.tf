@@ -21,3 +21,7 @@ variable "tags" {
   }
 }
 
+variable "key_vault_allowed_ips" {
+  type = list(string)
+  default = [ ]
+}
