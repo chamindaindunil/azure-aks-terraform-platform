@@ -30,3 +30,15 @@ variable "key_eviction_policy" {
   type = string
   default = "VolatileLRU"
 }
+
+variable "virtual_network" {
+  description = "The virtual network object to link with the private DNS zone."
+  type = object({
+    name = string
+    id   = string
+  })
+}
+
+variable "subnet_id" {
+  type = string
+}

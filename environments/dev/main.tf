@@ -50,4 +50,6 @@ module "azure-redis" {
   resource_group_name = module.azure-vnet.resource_group_name
   redis_sku_name      = var.redis_sku_name
   key_eviction_policy = var.key_eviction_policy
+  virtual_network = module.azure-vnet.virtual_network
+  subnet_id = module.azure-vnet.subnet_ids["app"]
 }
