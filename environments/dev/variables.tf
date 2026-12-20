@@ -149,3 +149,13 @@ variable "storage_replication_type" {
   type    = string
   default = "LRS"
 }
+
+variable "redis_sku_name" {
+  type    = string
+  default = "Balanced_B3"
+}
+
+variable "key_eviction_policy" {
+  type    = string
+  default = "VolatileLRU"
+}

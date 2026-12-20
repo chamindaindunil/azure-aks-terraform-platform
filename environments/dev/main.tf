@@ -42,3 +42,12 @@ module "azure-storage" {
   resource_group_name = module.azure-vnet.resource_group_name
   replication_type    = var.storage_replication_type
 }
+
+module "azure-redis" {
+  source              = "../../modules/azure-redis"
+  environment         = var.environment
+  location            = var.location
+  resource_group_name = module.azure-vnet.resource_group_name
+  redis_sku_name      = var.redis_sku_name
+  key_eviction_policy = var.key_eviction_policy
+}
