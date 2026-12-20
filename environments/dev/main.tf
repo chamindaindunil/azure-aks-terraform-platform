@@ -34,3 +34,11 @@ module "azure-keyvault" {
   location            = var.location
   resource_group_name = module.azure-vnet.resource_group_name
 }
+
+module "azure-storage" {
+  source              = "../../modules/azure-storage"
+  environment         = var.environment
+  location            = var.location
+  resource_group_name = module.azure-vnet.resource_group_name
+  replication_type    = var.storage_replication_type
+}

@@ -141,6 +141,11 @@ variable "postgresql_maintenance_window_start_minute" {
 }
 
 variable "key_vault_allowed_ips" {
-  type = list(string)
-  default = [  ]
+  type    = list(string)
+  default = []
+}
+
+variable "storage_replication_type" {
+  type    = string
+  default = "LRS"
 }
