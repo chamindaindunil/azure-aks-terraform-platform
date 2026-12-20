@@ -63,3 +63,20 @@ module "azure-apim" {
   publisher_email     = var.publisher_email
   apim_sku_name       = var.apim_sku_name
 }
+
+module "azure-aks" {
+  source                     = "../../modules/azure-k8s"
+  environment                = var.environment
+  location                   = var.location
+  resource_group_name        = module.azure-vnet.resource_group_name
+  k8s_version                = var.k8s_version
+  system_node_vmsku_size     = var.system_node_vmsku_size
+  system_node_count          = var.system_node_count
+  worker_node_vmsku_size     = var.worker_node_vmsku_size
+  worker_node_count          = var.worker_node_count
+  enable_default_autoscaling = var.enable_system_autoscaling
+  enable_worker_autoscaling  = var.enable_worker_autoscaling
+  subnet_id                  = module.azure-vnet.subnet_ids["app"]
+  dns_prefix                 = var.dns_prefix
+  node_os_disk_size_gb       = var.node_os_disk_size_gb
+}

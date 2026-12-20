@@ -172,3 +172,44 @@ variable "apim_sku_name" {
   type    = string
   default = "Standard_1"
 }
+
+variable "k8s_version" {
+  type = number
+}
+
+variable "dns_prefix" {
+  type = string
+}
+
+variable "k8s_sku_tier" {
+  type    = string
+  default = "Free"
+}
+
+variable "enable_system_autoscaling" {
+  type = bool
+}
+
+variable "system_node_vmsku_size" {
+  type = string
+}
+
+variable "system_node_count" {
+  type = number
+}
+
+variable "node_os_disk_size_gb" {
+  type = number
+}
+
+variable "worker_node_vmsku_size" {
+  type = string
+}
+
+variable "worker_node_count" {
+  type = number
+}
+
+variable "enable_worker_autoscaling" {
+  type = bool
+}

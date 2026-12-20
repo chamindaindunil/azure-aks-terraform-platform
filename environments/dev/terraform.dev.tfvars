@@ -95,6 +95,16 @@ postgresql_maintenance_window_start_hour   = 0
 postgresql_maintenance_window_start_minute = 0
 database_names                             = ["customer", "order", "inventory"]
 
-publisher_name = "Stellarhub"
+publisher_name  = "Stellarhub"
 publisher_email = "admin@stellarhub.com"
-apim_sku_name = "Developer_1"
+apim_sku_name   = "Developer_1"
+
+dns_prefix = ""
+k8s_version = 35
+enable_system_autoscaling = true
+enable_worker_autoscaling = true
+system_node_count = 1
+worker_node_count = 1
+system_node_vmsku_size = "Standard_DS2_v2"
+worker_node_vmsku_size = "Standard_DS2_v2"
+node_os_disk_size_gb = 64
