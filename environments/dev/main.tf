@@ -50,6 +50,16 @@ module "azure-redis" {
   resource_group_name = module.azure-vnet.resource_group_name
   redis_sku_name      = var.redis_sku_name
   key_eviction_policy = var.key_eviction_policy
-  virtual_network = module.azure-vnet.virtual_network
-  subnet_id = module.azure-vnet.subnet_ids["app"]
+  virtual_network     = module.azure-vnet.virtual_network
+  subnet_id           = module.azure-vnet.subnet_ids["app"]
+}
+
+module "azure-apim" {
+  source              = "../../modules/azure-apim"
+  environment         = var.environment
+  location            = var.location
+  resource_group_name = module.azure-vnet.resource_group_name
+  publisher_name      = var.publisher_name
+  publisher_email     = var.publisher_email
+  apim_sku_name       = var.apim_sku_name
 }

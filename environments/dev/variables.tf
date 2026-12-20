@@ -159,3 +159,16 @@ variable "key_eviction_policy" {
   type    = string
   default = "VolatileLRU"
 }
+
+variable "publisher_name" {
+  type = string
+}
+
+variable "publisher_email" {
+  type = string
+}
+
+variable "apim_sku_name" {
+  type    = string
+  default = "Standard_1"
+}

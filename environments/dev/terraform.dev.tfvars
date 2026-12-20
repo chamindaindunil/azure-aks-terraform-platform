@@ -94,3 +94,7 @@ postgresql_maintenance_window_day_of_week  = 0
 postgresql_maintenance_window_start_hour   = 0
 postgresql_maintenance_window_start_minute = 0
 database_names                             = ["customer", "order", "inventory"]
+
+publisher_name = "Stellarhub"
+publisher_email = "admin@stellarhub.com"
+apim_sku_name = "Developer_1"
