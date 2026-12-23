@@ -53,3 +53,16 @@ output "api_gateway_url" {
 output "api_developer_portal_url" {
   value = module.azure-apim.api_developer_portal_url
 }
+
+output "acr_login_server" {
+  value = module.azure-acr.acr_login_server
+}
+
+output "acr_admin_user" {
+  value = module.azure-acr.acr_admin_user
+}
+
+output "acr_admin_password" {
+  value     = module.azure-acr.acr_admin_password
+  sensitive = true
+}

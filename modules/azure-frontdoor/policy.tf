@@ -1,7 +1,15 @@
+locals {
+  waf_name = substr(
+    join("", regexall("[a-z0-9]", lower("${var.environment}fdwaf"))),
+    0,
+    50
+  )
+}
+
 resource "azurerm_cdn_frontdoor_firewall_policy" "waf_policy" {
   count = var.fd_waf_enabled ? 1 : 0
 
-  name                = "${var.environment}fdwaf"
+  name                = local.waf_name
   resource_group_name = var.resource_group_name
   sku_name            = var.fd_sku_name
   enabled             = true

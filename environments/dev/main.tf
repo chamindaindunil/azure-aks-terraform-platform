@@ -81,6 +81,14 @@ module "azure-aks" {
   node_os_disk_size_gb       = var.node_os_disk_size_gb
 }
 
+module "azure-acr" {
+  source              = "../../modules/azure-registry"
+  environment         = var.environment
+  location            = var.location
+  resource_group_name = module.azure-vnet.resource_group_name
+  sku_name            = var.acr_sku_name
+}
+
 module "azure-fd" {
   source               = "../../modules/azure-frontdoor"
   environment          = var.environment

@@ -3,7 +3,7 @@ subscription_id = "5c90cb79-c794-4923-992f-63180bc7f04d"
 tenant_id       = "774f23c7-7b7d-43bc-a2cd-b1ab70ba1eef"
 
 # Environment and location settings for the Azure resources
-environment = "dev"
+environment = "stellarhub-dev"
 location    = "Australia Central"
 
 # Networking configuration for the virtual network, subnets, NSGs, and route tables
@@ -108,6 +108,8 @@ worker_node_count         = 1
 system_node_vmsku_size    = "Standard_DS2_v2"
 worker_node_vmsku_size    = "Standard_DS2_v2"
 node_os_disk_size_gb      = 64
+
+acr_sku_name = "Basic"
 
 fd_sku_name  = "Standard_AzureFrontDoor"
 fd_endpoints = ["primary"]

@@ -214,6 +214,11 @@ variable "enable_worker_autoscaling" {
   type = bool
 }
 
+variable "acr_sku_name" {
+  type    = string
+  default = "Basic"
+}
+
 variable "fd_sku_name" {
   type    = string
   default = "Standard_AzureFrontDoor"
@@ -380,3 +385,4 @@ variable "fd_waf_custom_rules" {
     }
   ]
 }
+
