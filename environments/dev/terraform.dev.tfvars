@@ -99,12 +99,45 @@ publisher_name  = "Stellarhub"
 publisher_email = "admin@stellarhub.com"
 apim_sku_name   = "Developer_1"
 
-dns_prefix = ""
-k8s_version = 35
+dns_prefix                = ""
+k8s_version               = 35
 enable_system_autoscaling = true
 enable_worker_autoscaling = true
-system_node_count = 1
-worker_node_count = 1
-system_node_vmsku_size = "Standard_DS2_v2"
-worker_node_vmsku_size = "Standard_DS2_v2"
-node_os_disk_size_gb = 64
+system_node_count         = 1
+worker_node_count         = 1
+system_node_vmsku_size    = "Standard_DS2_v2"
+worker_node_vmsku_size    = "Standard_DS2_v2"
+node_os_disk_size_gb      = 64
+
+fd_sku_name  = "Standard_AzureFrontDoor"
+fd_endpoints = ["primary"]
+fd_origin_groups = {
+  "api" = {
+    session_affinity = false
+  }
+}
+fd_origins = {
+  "api" = {
+    origin_group = "api"
+    host_name    = "api.stellarhub.com"
+  }
+}
+
+fd_domains = {
+  "api" = {
+    host_name = "api.stellarhub.com"
+    routes    = ["api"]
+  }
+}
+
+fd_routes = {
+  "api" = {
+    endpoint     = "primary"
+    origin_group = "api"
+    origins      = ["api"]
+    domains      = ["api"]
+    host_name    = "api.stellarhub.com"
+    patterns     = ["/*"]
+    weight       = 1
+  }
+}

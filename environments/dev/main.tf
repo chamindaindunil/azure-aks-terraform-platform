@@ -80,3 +80,20 @@ module "azure-aks" {
   dns_prefix                 = var.dns_prefix
   node_os_disk_size_gb       = var.node_os_disk_size_gb
 }
+
+module "azure-fd" {
+  source               = "../../modules/azure-frontdoor"
+  environment          = var.environment
+  resource_group_name  = module.azure-vnet.resource_group_name
+  fd_sku_name          = var.fd_sku_name
+  fd_response_timeout  = var.fd_response_timeout
+  fd_endpoints         = var.fd_endpoints
+  fd_origin_groups     = var.fd_origin_groups
+  fd_origins           = var.fd_origins
+  fd_domains           = var.fd_domains
+  fd_routes            = var.fd_routes
+  fd_waf_enabled       = var.fd_waf_enabled
+  fd_waf_mode          = var.fd_waf_mode
+  fd_waf_managed_rules = var.fd_waf_managed_rules
+  fd_waf_custom_rules  = var.fd_waf_custom_rules
+}
