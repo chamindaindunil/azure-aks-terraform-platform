@@ -1,0 +1,75 @@
+name: Terraform CD
+
+on:
+  # A push to main represents a completed/merged pull request, so deploy all configured environments.
+  push:
+    branches:
+      - main
+    paths:
+      - "environments/**"
+      - "modules/**"
+      - ".github/workflows/terraform-deploy.yml"
+
+permissions:
+  # Checkout needs repository read access; id-token lets GitHub mint a short-lived OIDC token for Azure.
+  contents: read
+  id-token: write
+
+jobs:
+  terraform-deploy:
+    name: Terraform Deploy (${{ matrix.environment }})
+    runs-on: ubuntu-latest
+    # This links the job to GitHub Environment policies and allows separate environment OIDC subjects.
+    environment: ${{ matrix.environment }}
+    strategy:
+      # Deploy every environment independently so one environment failure does not cancel the others.
+      fail-fast: false
+      matrix:
+        include:
+          - environment: dev
+            tfvars: terraform.dev.tfvars
+          - environment: staging
+            tfvars: terraform.stg.tfvars
+          - environment: prod
+            tfvars: terraform.prod.tfvars
+    defaults:
+      run:
+        # Execute Terraform commands from the environment selected by the matrix.
+        working-directory: environments/${{ matrix.environment }}
+
+    steps:
+      # Load the merged main branch onto the runner.
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      # Install Terraform for backend initialization and apply.
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      # Authenticate Azure CLI using GitHub OIDC; no Azure client secret is stored in GitHub.
+      - name: Login to Azure
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      # Initialize the configured AzureRM backend and provider dependencies.
+      - name: Initialize Terraform
+        run: terraform init -input=false -no-color
+
+      # Ensure the environment-specific tfvars file exists before planning.
+      - name: Check environment tfvars
+        run: |
+          if [ ! -f "${{ matrix.tfvars }}" ]; then
+            echo "Error: ${{ matrix.tfvars }} is missing in environments/${{ matrix.environment }}."
+            exit 1
+          fi
+
+      # Generate the environment-specific plan before any infrastructure changes occur.
+      - name: Create Terraform plan
+        run: terraform plan -input=false -no-color -var-file=${{ matrix.tfvars }} -out=tfplan
+
+      # Apply exactly the generated plan to the selected environment.
+      - name: Apply Terraform plan
+        run: terraform apply -input=false -no-color -auto-approve tfplan

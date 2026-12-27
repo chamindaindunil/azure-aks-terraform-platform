@@ -1,0 +1,70 @@
+name: Terraform CI
+
+on:
+  # Run validation for pull requests that propose changes to Terraform code or this CI workflow.
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "environments/**"
+      - "modules/**"
+      # Including the workflow file path below will trigger this workflow on its own changes; this is intentional for validating workflow updates.
+      - ".github/workflows/terraform-ci.yml"
+
+permissions:
+  # This validation workflow only needs to read repository content.
+  contents: read
+
+jobs:
+  terraform-validation:
+    name: Terraform Validation
+    runs-on: ubuntu-latest
+
+    strategy:
+      # Run the same validation steps for each target environment; add environments here as they are introduced.
+      matrix:
+        environment: [dev, staging, prod] # Add more environments as needed, e.g., [dev, staging, prod]
+
+    defaults:
+      run:
+        # Resolve Terraform commands relative to the environment selected by the matrix.
+        working-directory: environments/${{ matrix.environment }}
+
+    steps:
+      # Load the pull request's repository snapshot onto the runner so subsequent commands can inspect the configuration.
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      # Install Terraform CLI, which provides the formatting, initialization, and validation commands used below.
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      # Verify canonical Terraform formatting recursively without rewriting files or emitting ANSI color codes.
+      - name: Check Terraform formatting
+        run: terraform fmt -check -no-color -recursive
+
+      # Initialize providers and modules for syntax and dependency checks without backend access or interactive prompts.
+      - name: Initialize Terraform providers
+        run: terraform init -backend=false -input=false -no-color
+
+      # Ask Terraform to validate configuration structure and references after initialization.
+      - name: Validate Terraform configuration
+        run: terraform validate -no-color
+
+      # Install TFLint so Terraform-specific lint rules can run on the initialized configuration.
+      - name: Setup TFLint
+        uses: terraform-linters/setup-tflint@v4
+
+      # Download configured TFLint plugins, then lint the environment and nested Terraform directories recursively.
+      - name: Run TFLint
+        run: |
+          tflint --init
+          tflint --recursive
+      
+      # Scan the selected environment's Terraform IaC for security and compliance findings and fail when findings are present.
+      - name: Checkov Security Scan
+        uses: bridgecrewio/checkov-action@v12
+        with:
+          directory: environments/${{ matrix.environment }}
+          framework: terraform
+          soft_fail: false
